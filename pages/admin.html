@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AreaGoPass | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="theme-curtain" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <button class="menu-toggle" id="menuToggle" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="brand" href="../index.html">AreaGoPass</a>
+    <nav id="navMenu">
+      <a href="./home.html">Home</a>
+      <a href="./events.html">Events</a>
+      <a href="./video.html">Video</a>
+      <a href="./reviews.html">Stories</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="theme-area">
+        <label class="theme-switch" aria-label="Toggle theme">
+          <input id="themeSwitchAdmin" data-role="theme-switch" type="checkbox">
+          <span class="slider">
+            <div class="star star_1"></div>
+            <div class="star star_2"></div>
+            <div class="star star_3"></div>
+            <svg viewBox="0 0 16 16" class="cloud_1 cloud" xmlns="http://www.w3.org/2000/svg"><path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff" d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"></path></svg>
+          </span>
+        </label>
+      </div>
+      <a class="nav-cta" href="./events.html">Book Ticket</a>
+      <a id="authBtn" class="nav-cta btn-outline-nav" href="./auth.html">Sign in</a>
+    </div>
+  </header>
+
+  <main class="admin-layout">
+    <section class="admin-hero">
+      <h1>Admin Dashboard</h1>
+      <p>Protected operations for user management, event moderation, and ticket review.</p>
+    </section>
+
+    <section class="admin-tabs">
+      <button class="admin-tab active" data-tab="users" type="button">User Management</button>
+      <button class="admin-tab" data-tab="events" type="button">Event Management</button>
+      <button class="admin-tab" data-tab="tickets" type="button">Ticket Requests</button>
+    </section>
+
+    <section class="admin-tab-panel active" id="adminTabUsers">
+      <div class="admin-grid">
+        <div class="admin-panel">
+          <h2>Users</h2>
+          <div class="admin-list" id="adminUsersList"></div>
+        </div>
+        <aside class="admin-detail" id="adminUserDetail">
+          <h3>User detail</h3>
+          <p class="admin-empty">Select a user to inspect role and account metadata.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel" id="adminTabEvents">
+      <div class="admin-grid">
+        <div class="admin-panel">
+          <h2>Events</h2>
+          <div class="admin-list" id="adminEventsList"></div>
+        </div>
+        <aside class="admin-detail" id="adminEventDetail">
+          <h3>Event detail</h3>
+          <p class="admin-empty">Select an event to edit content moderation fields.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel" id="adminTabTickets">
+      <div class="admin-grid">
+        <div class="admin-panel">
+          <h2>Ticket purchases</h2>
+          <div class="admin-list" id="adminTicketsList"></div>
+        </div>
+        <aside class="admin-detail" id="adminTicketDetail">
+          <h3>Ticket detail</h3>
+          <p class="admin-empty">Select a ticket request to inspect details and reject when needed.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../script/supabase-config.js"></script>
+  <script src="../script/app-core.js"></script>
+  <script src="../script/admin.js"></script>
+</body>
+</html>
