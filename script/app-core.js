@@ -158,8 +158,8 @@
 
     var authPageLink = authPathWithNext();
     var isThai = currentRelativePath() !== pagePath("admin");
-    var signInLabel = isThai ? "เข้าสู่ระบบ" : "Sign in";
-    var signOutLabel = isThai ? "ออกจากระบบ" : "Sign out";
+    var signInLabel = "เข้าสู่ระบบ";
+    var signOutLabel = "ออกจากระบบ";
 
     if (state.user && state.client) {
       authBtn.textContent = signOutLabel;
