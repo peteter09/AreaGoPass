@@ -54,29 +54,6 @@
     }
   }
 
-  function mockEvents() {
-    return [
-      {
-        id: "m1",
-        title: "Future Frequency 2026",
-        category: "Concert",
-        venue: "Union Hall",
-        event_date: new Date(Date.now() + 86400000 * 3).toISOString(),
-        price: 59,
-        image_url: "https://images.unsplash.com/photo-1571266028243-d220c9f42f47?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "m2",
-        title: "Bangkok Indie Summit",
-        category: "Conference",
-        venue: "Pulse Center",
-        event_date: new Date(Date.now() + 86400000 * 8).toISOString(),
-        price: 39,
-        image_url: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80"
-      }
-    ];
-  }
-
   function renderEvents(list) {
     if (!eventGrid) return;
     if (!Array.isArray(list) || list.length === 0) {
@@ -107,7 +84,6 @@
 
   async function loadEvents() {
     if (!state.client) {
-      renderEvents(mockEvents());
       if (eventError) {
         eventError.hidden = false;
         eventError.textContent = "Supabase is not configured yet. Showing sample events.";
@@ -118,12 +94,11 @@
     var res = await state.client
       .from("events")
       .select("id,title,category,venue,event_date,price,image_url")
-      .gte("event_date", new Date().toISOString())
+      // .gte("event_date", new Date().toISOString())
       .order("event_date", { ascending: true })
       .limit(12);
 
     if (res.error) {
-      renderEvents(mockEvents());
       if (eventError) {
         eventError.hidden = false;
         eventError.textContent = "Could not load events: " + res.error.message;
@@ -221,5 +196,5 @@
     }
   }
 
-  window.addEventListener("load", boot);
+  document.addEventListener("DOMContentLoaded", boot);
 })();

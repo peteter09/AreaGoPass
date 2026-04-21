@@ -19,7 +19,6 @@
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
-
       if (!state.user) {
         message.textContent = "Please sign in before sending a message.";
         window.AGPApp.goToAuth();
@@ -29,28 +28,33 @@
       var submitBtn = form.querySelector("button[type='submit']");
       submitBtn.disabled = true;
       message.textContent = "Sending...";
-
       var data = new FormData(form);
-      var payload = {
-        user_id: state.user.id,
-        name: data.get("name"),
+
+      var templateParams = {
+        username: data.get("name"),
         email: data.get("email"),
         company: data.get("company"),
         message: data.get("message"),
-        created_at: new Date().toISOString()
+        user_id: state.user.id
       };
 
-      var res = await state.client.from("contact_messages").insert([payload]);
+      try {
+        const response = await emailjs.send(
+          'service_tvxr0kd',
+          'template_ne60ce4',
+          templateParams
+        );
 
-      if (res.error) {
-        message.textContent = "Could not send message: " + res.error.message;
+        if (response.status === 200) {
+          form.reset();
+          message.textContent = "Message sent successfully!";
+        }
+      } catch (error) {
+        console.error("EmailJS Error:", error);
+        message.textContent = "Failed to send message. Please try again.";
+      } finally {
         submitBtn.disabled = false;
-        return;
       }
-
-      form.reset();
-      message.textContent = "Message sent. Our team will contact you soon.";
-      submitBtn.disabled = false;
     });
   }
 
